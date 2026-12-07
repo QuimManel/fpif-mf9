@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MF9 · Guia de Preparação</title>
+<script type="application/json" id="curso">/*CURSO-INICIO*/{"acao":"FPIF 05","local":"Sintra","formador":"Joaquim Paulino","d1":"2026-12-12","i1":"09:00","d2":"2026-12-19","i2":"09:00","t2":"14:00","prazo":"2026-12-11"}/*CURSO-FIM*/</script>
+<style>
+:root{
+  --navy:#1F3864; --navy-2:#2E5597; --ink:#1d2433; --muted:#5b6578; --line:#d6deeb;
+  --bg:#f5f7fb; --card:#ffffff; --stripe:#eef3fa; --accent:#c8862a; --ok:#2f7d4f;
+  --l1:#c0392b; --l2:#d9822b; --l3:#c9a227; --l4:#5a9e4b; --l5:#2f7d4f;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--navy-2)}
+.progress{position:fixed;top:0;left:0;height:4px;background:var(--accent);width:0;z-index:50;transition:width .1s}
+
+/* Cabeçalho */
+header.hero{background:linear-gradient(135deg,var(--navy) 0%,#203f73 60%,var(--navy-2) 100%);color:#fff;padding:48px 16px 40px}
+.hero .wrap{max-width:1180px;margin:0 auto}
+.hero .tag{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+.hero h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:14px 0 8px}
+.hero p{margin:0;max-width:760px;color:#dfe7f5;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:10px 14px;min-width:140px}
+.fact b{display:block;font-size:20px}
+.fact span{font-size:13px;color:#cdd8ec}
+
+/* Layout */
+.layout{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px}
+nav.toc{position:sticky;top:20px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+nav.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+nav.toc li{counter-increment:t}
+nav.toc a{display:block;text-decoration:none;color:var(--ink);padding:6px 8px;border-radius:6px;font-size:14.5px;border-left:3px solid transparent}
+nav.toc a::before{content:counter(t)". ";color:var(--muted)}
+nav.toc a:hover{background:var(--stripe)}
+nav.toc a.active{background:var(--stripe);border-left-color:var(--navy);color:var(--navy);font-weight:600}
+nav.toc .print{margin-top:12px;width:100%}
+
+main section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;margin-bottom:22px;scroll-margin-top:16px}
+main h2{color:var(--navy);font-size:24px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy)}
+main h3{color:var(--navy-2);font-size:18px;margin:22px 0 8px}
+.lead{font-size:17px}
+.note{background:#fff8ec;border-left:4px solid var(--accent);padding:12px 14px;border-radius:6px;margin:14px 0}
+.info{background:var(--stripe);border-left:4px solid var(--navy-2);padding:12px 14px;border-radius:6px;margin:14px 0}
+
+/* Tabelas */
+.tbl{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-weight:600}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--stripe)}
+.tblwrap{overflow-x:auto}
+
+/* Cartões */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:#fff}
+.card .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:14px;margin-bottom:6px}
+.card p{margin:0}
+
+/* Botões */
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:8px;padding:8px 14px}
+button.ghost{background:#fff;color:var(--navy)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Checklist */
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px}
+.check li:nth-child(even){background:var(--stripe)}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--navy);flex:none}
+.check label{cursor:pointer}
+.check input:checked + label{color:var(--muted);text-decoration:line-through}
+.meter{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 2px}
+.meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+
+/* Estrutura micro-sessão */
+.phases{display:flex;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin:10px 0}
+.phase{padding:12px;color:#fff;min-width:0}
+.phase b{display:block}
+.phase small{opacity:.9}
+.p1{background:#2E5597;flex:2}.p2{background:#1F3864;flex:10}.p3{background:#c8862a;flex:3}
+
+/* Roteiro */
+.daybar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--stripe);color:var(--navy);border:1px solid var(--line)}
+.chip.e1{background:#e5edf9}.chip.e2{background:#fdf0dc}.chip.e3{background:#e3f1e8}
+.sess{border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden}
+.sess>header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;background:var(--navy);color:#fff;padding:10px 14px}
+.sess>header b{font-size:16px}
+.sess>header span{font-size:14px;color:#d6e0f2}
+.lunch{text-align:center;color:var(--muted);font-style:italic;padding:8px;border:1px dashed var(--line);border-radius:var(--r)}
+details.blk{border-top:1px solid var(--line)}
+details.blk:first-of-type{border-top:0}
+details.blk summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;padding:11px 14px}
+details.blk summary::-webkit-details-marker{display:none}
+details.blk summary:hover{background:var(--stripe)}
+details.blk .t{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy)}
+details.blk .arrow{transition:transform .2s;color:var(--muted)}
+details.blk[open] .arrow{transform:rotate(90deg)}
+details.blk .body{padding:0 14px 14px 144px;color:#2b3345}
+details.blk .body ul{margin:6px 0 0;padding-left:20px}
+details.blk.now{background:#fff8ec;box-shadow:inset 4px 0 0 var(--accent)}
+details.blk.now .t::after{content:" · agora";color:var(--accent);font-weight:600}
+
+/* Cronómetro */
+.timer{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.clock{font-size:54px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy);min-width:180px;text-align:center}
+.clock.warn{color:var(--accent)}.clock.over{color:var(--l1)}
+.timer .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.phase-hint{font-weight:600;color:var(--navy-2)}
+
+/* Critérios */
+.crit{border:1px solid var(--line);border-radius:var(--r);margin:8px 0;overflow:hidden}
+.crit summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;font-weight:600}
+.crit summary::-webkit-details-marker{display:none}
+.crit summary:hover{background:var(--stripe)}
+.crit .score{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--stripe);color:var(--muted);white-space:nowrap}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 14px 14px}
+.lv{border:2px solid var(--line);border-radius:8px;padding:8px;font-size:13.5px;line-height:1.4;background:#fff;cursor:pointer;text-align:left;color:var(--ink)}
+.lv b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.lv[data-l="1"] b{color:var(--l1)}.lv[data-l="2"] b{color:var(--l2)}.lv[data-l="3"] b{color:#9a7b0f}.lv[data-l="4"] b{color:var(--l4)}.lv[data-l="5"] b{color:var(--l5)}
+.lv:hover{border-color:var(--navy-2)}
+.lv.ro{cursor:default}.lv.ro:hover{border-color:var(--line)}
+.lv.sel{border-color:var(--navy);background:#e8eef9;box-shadow:0 0 0 2px rgba(31,56,100,.15)}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.big{font-size:34px;font-weight:700;color:var(--navy)}
+
+/* Formulários */
+.form label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px;color:var(--navy)}
+.form input,.form textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.form textarea{min-height:64px;resize:vertical}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.calc input{text-align:center;font-size:18px}
+.formula{font-family:Consolas,"Courier New",monospace;background:#0f1b33;color:#e6edf8;padding:12px 14px;border-radius:8px;overflow-x:auto}
+
+.biblio li{margin-bottom:8px}
+footer.foot{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:static}
+  details.blk summary{grid-template-columns:96px 1fr auto}
+  details.blk .body{padding-left:14px}
+  .levels{grid-template-columns:1fr}
+  .timer{grid-template-columns:1fr}
+  .calc{grid-template-columns:1fr}
+  main section{padding:18px 16px}
+}
+@media print{
+  .progress,nav.toc,.noprint,.timer{display:none!important}
+  .layout{display:block;padding:0}
+  body{background:#fff}
+  main section{border:0;padding:0 0 12px;break-inside:auto}
+  header.hero{background:#fff;color:var(--navy);padding:0 0 12px}
+  .hero p,.fact span{color:var(--muted)} .fact{border-color:var(--line)}
+  details{display:block} details>*{display:block}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Guia de preparação · antes do módulo</span>
+    <h1>Módulo 9 · Simulação Pedagógica Final</h1>
+    <p>É o último módulo do curso e fecha o ciclo que abriu no Módulo 2. Vai voltar a dar uma sessão de formação gravada, agora com tudo o que aprendeu. Depois compara-se a gravação com a do Módulo 2 e com o seu Projeto de Melhoria, e define-se o seu percurso para continuar a aprender.</p>
+    <p style="margin:10px 0 0;font-size:14px;color:#cdd8ec">Ação <span data-c="acao">FPIF 05</span> · <span data-c="local">Sintra</span> · Formador: <span data-c="formador">Joaquim Paulino</span></p>
+    <div class="facts">
+      <div class="fact"><b>10 horas</b><span>2 dias</span></div>
+      <div class="fact"><b><span data-c="d1" data-f=",curto">12 dez</span> · <span data-c="h" data-g="1" data-b="09:00" data-x="s">09h</span>–<span data-c="h" data-g="1" data-b="13:00" data-x="s">13h</span></b><span>Apresentações gravadas</span></div>
+      <div class="fact"><b><span data-c="d2" data-f=",curto">19 dez</span> · <span data-c="h" data-g="2" data-b="09:00" data-x="s">09h</span>–<span data-c="h" data-g="2t" data-b="16:00" data-x="s">16h</span></b><span>Autoscopias e feedback</span></div>
+      <div class="fact"><b>15–20 min</b><span>A sua simulação</span></div>
+      <div class="fact"><b>Presencial</b><span>Com gravação em vídeo</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice">
+    <h2>Índice</h2>
+    <ol>
+      <li><a href="#enquadramento">Enquadramento</a></li>
+      <li><a href="#competencias">Competências a adquirir</a></li>
+      <li><a href="#conteudos">Conteúdos das sessões</a></li>
+      <li><a href="#dias">Os seus dois dias</a></li>
+      <li><a href="#preparar">Preparar a sua simulação</a></li>
+      <li><a href="#cronometro">Cronómetro para ensaiar</a></li>
+      <li><a href="#criterios">O que vai ser observado</a></li>
+      <li><a href="#avaliacao">Avaliação</a></li>
+      <li><a href="#bibliografia">Bibliografia</a></li>
+    </ol>
+    <button class="ghost print noprint" onclick="window.print()">Imprimir / guardar PDF</button>
+  </nav>
+
+  <main>
+    <section id="enquadramento">
+      <h2>Enquadramento</h2>
+      <p class="lead">A <strong>simulação pedagógica</strong> (ou <strong>autoscopia</strong>) já é sua conhecida: preparar e dinamizar uma curta sessão para os colegas, vê-la gravada e analisá-la em grupo. No Módulo 2 serviu de ponto de partida. No Módulo 9 serve para <strong>medir a evolução</strong> no fim do curso.</p>
+      <h3>O que é diferente desta vez</h3>
+      <div class="grid">
+        <div class="card"><span class="n">1</span><p><strong>Comparação.</strong> A sua gravação de hoje é vista ao lado da do Módulo 2, com os mesmos 16 critérios.</p></div>
+        <div class="card"><span class="n">2</span><p><strong>Projeto de Melhoria.</strong> Os objetivos que definiu no Módulo 2 são o termo de comparação.</p></div>
+        <div class="card"><span class="n">3</span><p><strong>Percurso futuro.</strong> No fim, constrói com o formador a sua Ficha de Percurso para Autoformação.</p></div>
+        <div class="card"><span class="n">4</span><p><strong>Mais peso.</strong> A simulação final vale 30% da classificação final do curso (a inicial valia 10%).</p></div>
+      </div>
+      <h3>Organização do módulo</h3>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th>Submódulo</th><th>Duração</th><th>Quando</th></tr></thead>
+        <tbody>
+          <tr><td><strong>9.1</strong> Preparação e Concretização das Simulações</td><td>4 h (2 sessões)</td><td><span data-c="d1" data-f="W,curto">Sábado, 12 dez</span> · <span data-c="h" data-g="1" data-b="09:00" data-x="s">09h</span>–<span data-c="h" data-g="1" data-b="13:00" data-x="s">13h</span></td></tr>
+          <tr><td><strong>9.2</strong> Análise e Prospetiva Técnico-Pedagógica</td><td>6 h (3 sessões)</td><td><span data-c="d2" data-f="W,curto">Sábado, 19 dez</span> · <span data-c="h" data-g="2" data-b="09:00" data-x="s">09h</span>–<span data-c="h" data-g="2" data-b="13:00" data-x="s">13h</span> e <span data-c="h" data-g="2t" data-b="14:00" data-x="s">14h</span>–<span data-c="h" data-g="2t" data-b="16:00" data-x="s">16h</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="info"><strong>Antes de começar:</strong> só pode frequentar este módulo quem concluiu com aproveitamento os Módulos 1 a 8. As gravações servem apenas para a análise pedagógica dentro do grupo e será pedido de novo o seu consentimento.</div>
+    </section>
+
+    <section id="competencias">
+      <h2>Competências a adquirir</h2>
+      <p>No final deste módulo deverá estar apto a:</p>
+      <div class="grid">
+        <div class="card"><span class="n">1</span><p><strong>Preparar, desenvolver e avaliar</strong> sessões de formação.</p></div>
+        <div class="card"><span class="n">2</span><p><strong>Identificar os aspetos pedagógicos</strong> mais importantes no processo de ensino-aprendizagem.</p></div>
+        <div class="card"><span class="n">3</span><p><strong>Propor soluções alternativas</strong> e sugerir estratégias pedagógicas diversificadas.</p></div>
+        <div class="card"><span class="n">4</span><p><strong>Exercitar a análise e a autoanálise</strong> dos comportamentos observados numa sessão.</p></div>
+        <div class="card"><span class="n">5</span><p><strong>Comparar</strong> as competências adquiridas ao longo do curso com o desempenho do início da ação.</p></div>
+        <div class="card"><span class="n">6</span><p><strong>Elaborar uma síntese e avaliação</strong> do percurso formativo vivido.</p></div>
+        <div class="card"><span class="n">7</span><p><strong>Construir percursos para autoformação</strong>: o seu caminho individual depois do curso.</p></div>
+      </div>
+    </section>
+
+    <section id="conteudos">
+      <h2>Conteúdos das sessões</h2>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th style="width:26%">Submódulo</th><th style="width:22%">Sessão</th><th>Conteúdos</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2"><strong>9.1</strong> Preparação e Concretização das Simulações</td><td>Sessão 1 · <span data-c="d1" data-f=",curto">12 dez</span> · <span data-c="h" data-g="1" data-b="09:00" data-x="s">09h</span>–<span data-c="h" data-g="1" data-b="11:00" data-x="s">11h</span></td><td>Processo de desenvolvimento das simulações</td></tr>
+          <tr><td>Sessão 2 · <span data-c="d1" data-f=",curto">12 dez</span> · <span data-c="h" data-g="1" data-b="11:00" data-x="s">11h</span>–<span data-c="h" data-g="1" data-b="13:00" data-x="s">13h</span></td><td>Processo de desenvolvimento das simulações</td></tr>
+          <tr><td rowspan="3"><strong>9.2</strong> Análise e Prospetiva Técnico-Pedagógica</td><td>Sessão 3 · <span data-c="d2" data-f=",curto">19 dez</span> · <span data-c="h" data-g="2" data-b="09:00" data-x="s">09h</span>–<span data-c="h" data-g="2" data-b="11:00" data-x="s">11h</span></td><td>Análise e autoanálise dos comportamentos pedagógicos observados<br>Síntese e avaliação dos comportamentos pedagógicos adquiridos</td></tr>
+          <tr><td>Sessão 4 · <span data-c="d2" data-f=",curto">19 dez</span> · <span data-c="h" data-g="2" data-b="11:00" data-x="s">11h</span>–<span data-c="h" data-g="2" data-b="13:00" data-x="s">13h</span></td><td>Análise e autoanálise dos comportamentos pedagógicos observados<br>Síntese e avaliação dos comportamentos pedagógicos adquiridos</td></tr>
+          <tr><td>Sessão 5 · <span data-c="d2" data-f=",curto">19 dez</span> · <span data-c="h" data-g="2t" data-b="14:00" data-x="s">14h</span>–<span data-c="h" data-g="2t" data-b="16:00" data-x="s">16h</span></td><td>Percursos para autoformação e Aprendizagem ao Longo da Vida (Formador de Formadores, Formador a distância, Formador-Consultor, Gestor/Coordenador de Formação, Mediador de Formação dos cursos EFA)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="dias">
+      <h2>Os seus dois dias</h2>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th style="width:24%">Horário</th><th>O que acontece</th></tr></thead>
+        <tbody>
+          <tr><td colspan="2"><strong><span data-c="d1" data-f="W,dm">Sábado, 12 de dezembro</span> · apresentações</strong></td></tr>
+          <tr><td><span data-c="h" data-g="1" data-b="09:00" data-x="l">09h00</span> – <span data-c="h" data-g="1" data-b="09:30" data-x="l">09h30</span></td><td>Abertura, regras, preparação final e ordem das apresentações</td></tr>
+          <tr><td><span data-c="h" data-g="1" data-b="09:30" data-x="l">09h30</span> – <span data-c="h" data-g="1" data-b="13:00" data-x="l">13h00</span></td><td><strong>Simulações gravadas em vídeo</strong></td></tr>
+          <tr><td colspan="2"><strong><span data-c="d2" data-f="W,dm">Sábado, 19 de dezembro</span> · autoscopias e feedback</strong></td></tr>
+          <tr><td><span data-c="h" data-g="2" data-b="09:00" data-x="l">09h00</span> – <span data-c="h" data-g="2" data-b="09:20" data-x="l">09h20</span></td><td>Como se faz a análise comparativa</td></tr>
+          <tr><td><span data-c="h" data-g="2" data-b="09:20" data-x="l">09h20</span> – <span data-c="h" data-g="2" data-b="13:00" data-x="l">13h00</span></td><td><strong>Autoscopias e feedback</strong>: excertos do MF2 ao lado do MF9, análise e autoanálise, pontuação de consenso</td></tr>
+          <tr><td><span data-c="h" data-g="2" data-b="13:00" data-x="l">13h00</span> – <span data-c="h" data-g="2t" data-b="14:00" data-x="l">14h00</span></td><td>Almoço</td></tr>
+          <tr><td><span data-c="h" data-g="2t" data-b="14:00" data-x="l">14h00</span> – <span data-c="h" data-g="2t" data-b="14:30" data-x="l">14h30</span></td><td>Quadros de competências: o que já demonstrava, o que adquiriu, o que ainda falta</td></tr>
+          <tr><td><span data-c="h" data-g="2t" data-b="14:30" data-x="l">14h30</span> – <span data-c="h" data-g="2t" data-b="15:00" data-x="l">15h00</span></td><td>Síntese e avaliação do percurso formativo</td></tr>
+          <tr><td><span data-c="h" data-g="2t" data-b="15:00" data-x="l">15h00</span> – <span data-c="h" data-g="2t" data-b="15:45" data-x="l">15h45</span></td><td>Percursos para autoformação: Ficha de Percurso, elaborada pelo formador em conjunto com cada formando</td></tr>
+          <tr><td><span data-c="h" data-g="2t" data-b="15:45" data-x="l">15h45</span> – <span data-c="h" data-g="2t" data-b="16:00" data-x="l">16h00</span></td><td>Encerramento do módulo e do curso</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:14px;color:var(--muted)">Os horários dos blocos de simulação e de análise são indicativos e ajustam-se ao número de formandos do grupo.</p>
+      <h3>O que trazer a <span data-c="d1" data-f=",dm">12 de dezembro</span></h3>
+      <ul class="check">
+        <li><span>📄</span><span>O <strong>plano de sessão</strong> impresso, com uma cópia para o formador.</span></li>
+        <li><span>💾</span><span>Os <strong>recursos didáticos</strong> numa pen e numa cópia online.</span></li>
+        <li><span>🎯</span><span>O seu <strong>Projeto de Melhoria</strong> do Módulo 2 (e, se a tiver, a autoanálise que fez nesse dia).</span></li>
+        <li><span>🧰</span><span>Os materiais físicos de que precise para a sessão.</span></li>
+        <li><span>💻</span><span>Um portátil, tablet ou telemóvel para abrir o <strong>Guia do Dia</strong>.</span></li>
+      </ul>
+    </section>
+
+    <section id="preparar">
+      <h2>Preparar a sua simulação</h2>
+      <p class="lead">A sessão prepara-se <strong>em casa, antes do módulo</strong>. Dura <strong>15 a 20 minutos</strong> e o tema é livre, de preferência da sua área académica ou profissional.</p>
+      <div class="note"><strong>Comece pelo seu Projeto de Melhoria.</strong> Releia os parâmetros e os objetivos que definiu no Módulo 2 e planeie a sessão de forma a mostrar esses pontos. É sobre eles que vai incidir a comparação.</div>
+      <h3>Uma estrutura que funciona (sessão de 20 minutos)</h3>
+      <div class="phases" role="img" aria-label="Abertura 4 minutos, desenvolvimento 12 minutos, fecho 4 minutos">
+        <div class="phase p1" style="flex:4"><b>Abertura</b><small>≈ 4 min · 20%</small></div>
+        <div class="phase p2" style="flex:12"><b>Desenvolvimento</b><small>≈ 12 min · 60%</small></div>
+        <div class="phase p3" style="flex:4"><b>Fecho</b><small>≈ 4 min · 20%</small></div>
+      </div>
+      <div class="grid">
+        <div class="card"><p><strong>Abertura</strong><br>Acolha o grupo e apresente-se. Diga o tema e para que serve aos formandos. Comunique os objetivos com verbo operatório, condições de realização e critério de êxito (Módulo 5). Faça um diagnóstico rápido dos pré-requisitos.</p></div>
+        <div class="card"><p><strong>Desenvolvimento</strong><br>Combine métodos (Módulo 4) e ponha os formandos a participar. Esclareça dúvidas ao longo da sessão, não só no fim. Use recursos nos pontos-chave (Módulo 6), faça sínteses parciais e modere a discussão (Módulo 3).</p></div>
+        <div class="card"><p><strong>Fecho</strong><br>É mais do que uma conclusão: síntese das ideias principais, verificação individual de cada objetivo, resultados com estratégias de recuperação ou enriquecimento (Módulo 8), dúvidas finais e ligação à sessão seguinte. Mostre como usaria uma plataforma (Módulo 7).</p></div>
+      </div>
+      <p style="font-size:14px;color:var(--muted)">Para uma sessão de 15 minutos: cerca de 3 + 9 + 3 minutos.</p>
+
+      <h3>Gestão do tempo e de crise</h3>
+      <div class="grid">
+        <div class="card"><p><strong>⏱ Antes e durante</strong><br>Ensaie em voz alta com o cronómetro. Fixe a hora de fim, não só a de início. Marque pontos de controlo no plano (“aos 4 minutos estou em…”).</p></div>
+        <div class="card"><p><strong>✂ Se o tempo não chegar</strong><br>Decida de antemão o que pode cortar. Corte aos poucos, no desenvolvimento, e não de repente no fim. Nunca deixe de verificar as aprendizagens.</p></div>
+      </div>
+
+      <h3>Lista de verificação antes do módulo</h3>
+      <p class="noprint" style="margin:0;color:var(--muted);font-size:14px">As suas marcações ficam guardadas neste navegador.</p>
+      <div class="meter noprint" aria-hidden="true"><i id="checkMeter"></i></div>
+      <p class="noprint" id="checkCount" style="margin:0 0 4px;font-size:14px;color:var(--muted)"></p>
+      <ul class="check" id="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1">Reli o meu Projeto de Melhoria do Módulo 2 e escolhi os pontos que quero mostrar.</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Escolhi um tema da minha área, que domino bem.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">Defini os destinatários e os pré-requisitos.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Escrevi 1 a 3 objetivos operacionais: comportamento observável, condições de realização e critério de êxito.</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">Fiz o plano de sessão completo: tema, conteúdos, duração, público-alvo, objetivos, estratégia, fases e avaliação.</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6">Preparei recursos didáticos estruturantes e, se possível, criativos.</label></li>
+        <li><input type="checkbox" id="c7"><label for="c7">Planeei atividades em que os participantes intervêm e um momento de discussão.</label></li>
+        <li><input type="checkbox" id="c8"><label for="c8">Preparei um instrumento para verificar individualmente cada objetivo.</label></li>
+        <li><input type="checkbox" id="c9"><label for="c9">Planeei como usaria uma plataforma colaborativa (Moodle ou outra) antes, durante ou depois da sessão.</label></li>
+        <li><input type="checkbox" id="c10"><label for="c10">Ensaiei em voz alta e cronometrei: cabe em 15–20 minutos, com pontos de controlo e o que cortar se me atrasar.</label></li>
+        <li><input type="checkbox" id="c11"><label for="c11">Enviei o plano e os recursos por e-mail ao formador até <span data-c="prazo" data-f="s,dm">sexta, 11 de dezembro</span>, e tenho os ficheiros numa pen e numa cópia online.</label></li>
+      </ul>
+      <button class="ghost noprint" id="resetCheck">Limpar lista</button>
+    </section>
+
+    <section id="cronometro" class="noprint">
+      <h2>Cronómetro para ensaiar</h2>
+      <p>Ensaie a sua sessão em voz alta. Escolha a duração e o cronómetro indica em que fase da sessão devia estar.</p>
+      <div class="timer">
+        <div class="clock" id="clock" aria-live="off">20:00</div>
+        <div>
+          <div class="row">
+            <button class="ghost" data-min="15">15 min</button>
+            <button class="ghost" data-min="20">20 min</button>
+          </div>
+          <div class="row">
+            <button id="tStart">Iniciar</button>
+            <button class="ghost" id="tReset">Repor</button>
+          </div>
+          <div class="phase-hint" id="phaseHint">Fase: —</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="criterios">
+      <h2>O que vai ser observado</h2>
+      <p>São os <strong>mesmos 16 critérios</strong> do Módulo 2 (ficha CP3A), com os mesmos cinco níveis. É isso que permite comparar as duas simulações.</p>
+      <div class="grid" style="margin-bottom:12px"><div class="card"><p><strong>Antes do módulo</strong><br>Veja o nível que teve em cada critério no Módulo 2 e leia o nível seguinte: é a meta realista para esta sessão.</p></div><div class="card"><p><strong>A <span data-c="d2" data-f=",dm">19 de dezembro</span></strong><br>Depois de ver as duas gravações, faz a sua autoanálise comparativa no <strong>Guia do Dia</strong>.</p></div></div>
+      <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <button class="ghost" id="openAll">Abrir todos</button>
+        <button class="ghost" id="closeAll">Fechar todos</button>
+      </div>
+      <div id="critList"></div>
+    </section>
+
+    <section id="avaliacao">
+      <h2>Avaliação</h2>
+      <p>Este módulo dá a <strong>avaliação sumativa das competências pedagógicas (AS/CP)</strong>, que vale <strong>30% da classificação final</strong> do curso. A simulação é apreciada nas mesmas três dimensões do Módulo 2, de 1 a 5:</p>
+
+      <h3>1. Plano de Sessão (CP1_Final)</h3>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th style="width:22%">Bloco</th><th>O que se aprecia</th><th style="width:10%">Peso</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">Estrutura</td><td>Identifica o tema, os conteúdos, a duração, o público-alvo e o contexto</td><td>20%</td></tr>
+          <tr><td>Define os objetivos e uma estratégia pedagógica, com as fases/etapas</td><td>30%</td></tr>
+          <tr><td>Descreve os critérios, as formas e os instrumentos de avaliação</td><td>10%</td></tr>
+          <tr><td rowspan="4">Materiais de apoio</td><td>Seleciona ou concebe recursos adequados à estratégia</td><td>10%</td></tr>
+          <tr><td>Recorre a plataformas colaborativas ou comunidades virtuais</td><td>10%</td></tr>
+          <tr><td>Prepara instrumentos de avaliação coerentes com os objetivos</td><td>10%</td></tr>
+          <tr><td>Organiza a planificação de forma lógica e coerente</td><td>10%</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>2. Recursos Didáticos (CP2_Final)</h3>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th style="width:22%">Critério</th><th>O que se aprecia</th><th style="width:10%">Peso</th></tr></thead>
+        <tbody>
+          <tr><td>Rigor técnico</td><td>Recursos rigorosos, coerentes com o conteúdo, a estratégia e o público-alvo</td><td>40%</td></tr>
+          <tr><td>Estruturação</td><td>Aplica os princípios pedagógicos e técnicos próprios de cada suporte</td><td>40%</td></tr>
+          <tr><td>Criatividade</td><td>Inovação, originalidade e aproximação a situações reais</td><td>20%</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3. Desempenho como formador (CP3B_Final)</h3>
+      <p>A progressão demonstrada nos <a href="#criterios">16 critérios</a>, com a pontuação resultante do <strong>consenso entre a sua autoanálise, a opinião dos colegas e a apreciação do formador</strong>. A ficha CP3A regista lado a lado as pontuações do Módulo 2 e do Módulo 9.</p>
+
+      <h3>Como se calcula</h3>
+      <div class="formula">AS/CP = (CP1 + CP2 + 2 × CP3) / 4</div>
+      <p>O desempenho na sessão conta a dobrar. Experimente:</p>
+      <div class="calc form noprint">
+        <div><label for="aCP1">Plano de Sessão (CP1)</label><input id="aCP1" type="number" min="1" max="5" step="0.1" value="3"></div>
+        <div><label for="aCP2">Recursos Didáticos (CP2)</label><input id="aCP2" type="number" min="1" max="5" step="0.1" value="3"></div>
+        <div><label for="aCP3">Desempenho (CP3)</label><input id="aCP3" type="number" min="1" max="5" step="0.1" value="3"></div>
+      </div>
+      <p class="noprint" style="font-size:18px">AS/CP: <strong id="adOut" style="color:var(--navy)">3,00</strong></p>
+
+      <h3>O peso na classificação final</h3>
+      <div class="formula">AF = 0,10 × AD + 0,30 × AS/OP + 0,30 × AS/CP + 0,30 × AS/PI</div>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th style="width:18%">Sigla</th><th>O que é</th><th style="width:10%">Peso</th></tr></thead>
+        <tbody>
+          <tr><td>AD</td><td>Simulação Pedagógica Inicial (Módulo 2)</td><td>10%</td></tr>
+          <tr><td>AS/OP</td><td>Domínio dos objetivos pedagógicos</td><td>30%</td></tr>
+          <tr><td><strong>AS/CP</strong></td><td><strong>Simulação Pedagógica Final (este módulo)</strong></td><td><strong>30%</strong></td></tr>
+          <tr><td>AS/PI</td><td>Projeto de Intervenção Pedagógica</td><td>30%</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="bibliografia">
+      <h2>Bibliografia</h2>
+      <ol class="biblio">
+        <li>Carré, P., Moisan, A., &amp; Poisson, D. (1997). <em>L’autoformation</em>. Paris: Presses Universitaires de France.</li>
+        <li>Ecclestone, K., et al. (2010). <em>Transforming Formative Assessment in Lifelong Learning</em>. Maidenhead: Open University Press.</li>
+        <li>Sadalla, A. M. F. A., &amp; Larocca, P. (2004). Autoscopia: um procedimento de pesquisa e formação. <em>Educação e Pesquisa</em>, 30(3), 419–433. São Paulo.</li>
+        <li>MacBeath, J., Schratz, M., Meuret, D., &amp; Jakobsen, L. (2000). <em>Self-evaluation in European Schools: A Story of Change</em>. London: RoutledgeFalmer.</li>
+      </ol>
+      <p style="font-size:14px;color:var(--muted)">Fonte do módulo: Referencial de Formação Pedagógica Inicial de Formadores (IEFP), Módulo 9 e Anexo 10.</p>
+    </section>
+  </main>
+</div>
+<footer class="foot">Módulo 9 · Simulação Pedagógica Final · Guia de preparação para os formandos</footer>
+
+<script>
+(function(){
+  // Armazenamento seguro
+  const store = {
+    get(k, d){ try{ const v = localStorage.getItem('mf9p_'+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+    set(k, v){ try{ localStorage.setItem('mf9p_'+k, JSON.stringify(v)); }catch(e){} }
+  };
+
+  // Barra de progresso e índice ativo
+  const prog = document.getElementById('progress');
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll(){
+    const h = document.documentElement;
+    prog.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+    let idx = 0;
+    secs.forEach((s,i) => { if (s && s.getBoundingClientRect().top < 120) idx = i; });
+    links.forEach((a,i) => a.classList.toggle('active', i === idx));
+  }
+  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Lista de verificação
+  const boxes = [...document.querySelectorAll('#checklist input')];
+  const saved = store.get('check', {});
+  boxes.forEach(b => { b.checked = !!saved[b.id]; b.addEventListener('change', updCheck); });
+  function updCheck(){
+    const st = {}; let n = 0;
+    boxes.forEach(b => { st[b.id] = b.checked; if (b.checked) n++; });
+    store.set('check', st);
+    document.getElementById('checkMeter').style.width = (n / boxes.length * 100) + '%';
+    document.getElementById('checkCount').textContent = n + ' de ' + boxes.length + ' concluídos' + (n === boxes.length ? ' · Está pronto!' : '');
+  }
+  document.getElementById('resetCheck').onclick = () => { boxes.forEach(b => b.checked = false); updCheck(); };
+  updCheck();
+
+
+  // Cronómetro
+  let total = 20*60, left = total, timer = null;
+  const clock = document.getElementById('clock'), hint = document.getElementById('phaseHint'), startBtn = document.getElementById('tStart');
+  function fmt(s){ const a = Math.abs(s); return (s<0?'+':'') + String(Math.floor(a/60)).padStart(2,'0') + ':' + String(a%60).padStart(2,'0'); }
+  function render(){
+    clock.textContent = fmt(left);
+    const el = total - left, f = el / total;
+    clock.classList.toggle('warn', left <= 120 && left > 0);
+    clock.classList.toggle('over', left <= 0);
+    let p = 'Fase: —';
+    if (timer || el > 0){
+      if (left <= 0) p = 'Tempo esgotado: conclua já';
+      else if (f < 0.20) p = 'Fase: Abertura (acolhimento, objetivos, pré-requisitos, motivação)';
+      else if (f < 0.80) p = 'Fase: Desenvolvimento (atividade dos participantes, sínteses parciais)';
+      else p = 'Fase: Fecho (síntese, verificação, resultados e ligação à sessão seguinte)';
+    }
+    hint.textContent = p;
+  }
+  document.querySelectorAll('[data-min]').forEach(b => b.onclick = () => { total = +b.dataset.min*60; left = total; stop(); render(); });
+  function stop(){ clearInterval(timer); timer = null; startBtn.textContent = 'Iniciar'; }
+  startBtn.onclick = () => {
+    if (timer){ stop(); startBtn.textContent = 'Retomar'; return; }
+    timer = setInterval(() => { left--; render(); }, 1000); startBtn.textContent = 'Pausar'; render();
+  };
+  document.getElementById('tReset').onclick = () => { stop(); left = total; render(); };
+  render();
+
+  // Critérios CP3A (descritores do referencial)
+  const C = [
+    ['Domínio do assunto',['Não domina a matéria','Domina a matéria de forma satisfatória','Domina bem a matéria','Domina a matéria de forma relevante, demonstrando segurança quando questionado','Domina a matéria de forma excelente, desenvolvendo-a de forma pessoal e criativa']],
+    ['Comunicação dos objetivos',['Não comunica os objetivos','Comunica os objetivos em termos de comportamento esperado','Comunica os objetivos, utilizando verbo operatório','Comunica os objetivos em termos de atividades observáveis, condições de realização e critério de êxito','Comunica os objetivos em termos de atividades observáveis, condições de realização e critérios de êxito, apoiados em situações motivantes']],
+    ['Verificação dos pré-requisitos',['Não foram verificados','Foram objeto de uma revisão sumária','Foram objeto de uma revisão dos pontos fundamentais','Foram objeto de uma verificação individual','Foram objeto de uma verificação individual, com base em instrumentos de diagnóstico']],
+    ['Adequação dos métodos e técnicas pedagógicas (MTP)',['Inadequados face aos objetivos definidos e ao público-alvo','Utilização adequada dos MTP aos objetivos definidos e ao público-alvo','Utilização adequada dos MTP aos objetivos definidos, ao público-alvo e à situação de aprendizagem','Utilização pertinente e flexível de MTP adaptados aos objetivos, ao público-alvo e à situação de aprendizagem','Utilização pertinente e flexível de MTP, adaptando-os ao ritmo e ao estilo de aprendizagem, promovendo a diferenciação pedagógica']],
+    ['Motivação',['Não suscita motivação dos participantes','Suscita motivação para o tema da sessão','Suscita motivação, conseguindo adesão espontânea dos participantes','Promove motivação de forma sistemática e diversificada','Promove motivação de forma sistemática, diversificada e individual']],
+    ['Atividades dos participantes',['Ausência de atividade por parte dos participantes','Promoção ocasional de atividades','Promoção de atividade de forma sistemática','Promoção de atividades facilitadoras da aprendizagem e da relação pedagógica','Promoção de atividades criativas, inclusivas e facilitadoras da aprendizagem e da relação pedagógica']],
+    ['Facilitação da estruturação do conteúdo',['Não faz sínteses','Faz uma síntese no final da sessão','Evidencia as questões essenciais e as acessórias e faz uma síntese no final','Realiza sínteses parciais, favorecendo a compreensão e a retenção, e uma síntese final','Explicita a estruturação do conteúdo, permitindo a generalização dos saberes, com sínteses parciais e final']],
+    ['Recursos didáticos',['Não utilização ou utilização inadequada e incorreta dos suportes','Adequadamente selecionados ao tema e à população, mas apenas como ilustração da sessão','Utilizados de forma estruturante, realçando os pontos-chave da sessão','Utilizados sistematicamente, de forma adaptada a cada ponto-chave da sessão','Conceção criativa dos recursos didáticos, promovendo a diferenciação pedagógica']],
+    ['Comportamento físico na interação com o grupo',['Comportamento físico que dificulta a compreensão','Expressão com voz inteligível, reagindo de forma adequada, sem gestos desordenados','Expressividade adequada, com preocupações ao nível do comportamento físico na interação com os formandos','Controlo constante do volume e clareza da voz, dos movimentos e das intervenções','Relacionamento positivo com o grupo, nivelando a comunicação e adotando um comportamento físico adequado ao espaço']],
+    ['Moderação das discussões de grupo',['Não promove nem modera discussões de grupo','Promove e modera as discussões de grupo','Modera discussões de grupo promovendo a interação pedagógica','Modera discussões promovendo a interação pedagógica, colocando perguntas que estimulem a discussão','Modera discussões promovendo a interação, com perguntas que estimulem a discussão e a criatividade dos participantes']],
+    ['Autoconfiança',['Demonstra falta de segurança e sinais de instabilidade','Demonstra segurança e calma','Demonstra segurança e controlo emocional','Demonstra autoconfiança na relação pedagógica','Demonstra autoconfiança na relação pedagógica e espírito empreendedor']],
+    ['Verificação dos resultados de aprendizagem',['Não foram verificados no final da sessão','Foram verificados no final da sessão','Foram verificados individualmente no final da sessão','Foram verificados individualmente, de imediato, para cada objetivo da sessão','Foram verificados individualmente, com recurso à autoavaliação de forma sistemática']],
+    ['Comunicação dos resultados de aprendizagem',['Não foram comunicados','Foram comunicados coletivamente ao grupo no final da sessão','Foram comunicados individualmente no final da sessão','Foram comunicados individualmente no final da sessão, disponibilizando as respostas corretas','Foram comunicados individualmente, incluindo estratégias de recuperação ou de enriquecimento das aprendizagens']],
+    ['Gestão do tempo',['Não revela preocupação com a gestão do tempo','Revela preocupação com o tempo','Ajusta o tempo ao desenvolvimento equilibrado da sessão','Gere adequadamente o tempo em função da estratégia pedagógica definida','Controla de forma flexível e equilibrada o tempo, em função da estratégia e dos ritmos do público-alvo']],
+    ['Criatividade pedagógica',['Não demonstra criatividade','Demonstra alguma criatividade nos instrumentos preparados','Demonstra criatividade no planeamento da sessão e nos instrumentos preparados','Demonstra criatividade no planeamento, nos instrumentos preparados e nas atividades desenvolvidas','Demonstra criatividade e espírito empreendedor no planeamento, nos instrumentos e nas atividades desenvolvidas']],
+    ['Planeamento de atividades com plataformas colaborativas e de aprendizagem (PCEA)',['Não planeia a utilização de PCEA','Planeia a utilização de PCEA como depósito de documentação','Planeia a utilização de PCEA como depósito de documentação e promove trabalhos de pesquisa online','Planeia a utilização de PCEA para troca de documentação e comunicação online','Planeia a utilização de PCEA para sessões de trabalho e de comunicação online']]
+  ];
+  const LN = ['Insuficiente','Satisfatório','Bom','Relevante','Excelente'];
+  const list = document.getElementById('critList');
+  C.forEach(([name, d], i) => {
+    const det = document.createElement('details'); det.className = 'crit';
+    det.innerHTML = '<summary><span>' + (i+1) + '. ' + name + '</span><span class="score">5 níveis</span></summary>' +
+      '<div class="levels">' + d.map((t,j) => '<div class="lv ro" data-l="'+(j+1)+'"><b>'+(j+1)+' · '+LN[j]+'</b>'+t+'</div>').join('') + '</div>';
+    list.appendChild(det);
+  });
+  document.getElementById('openAll').onclick = () => document.querySelectorAll('details.crit').forEach(d => d.open = true);
+  document.getElementById('closeAll').onclick = () => document.querySelectorAll('details.crit').forEach(d => d.open = false);
+
+  // Calculadora AD
+  const ins = ['aCP1','aCP2','aCP3'].map(id => document.getElementById(id));
+  function calc(){
+    const v = ins.map(x => Math.min(5, Math.max(1, parseFloat(x.value) || 1)));
+    document.getElementById('adOut').textContent = ((v[0] + v[1] + 2*v[2]) / 4).toFixed(2).replace('.',',');
+  }
+  ins.forEach(x => x.addEventListener('input', calc)); calc();
+})();
+</script>
+</body>
+</html>

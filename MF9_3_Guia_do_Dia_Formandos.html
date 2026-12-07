@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MF9 · Guia do Dia</title>
+<script type="application/json" id="curso">/*CURSO-INICIO*/{"acao":"FPIF 05","local":"Sintra","formador":"Joaquim Paulino","d1":"2026-12-12","i1":"09:00","d2":"2026-12-19","i2":"09:00","t2":"14:00","prazo":"2026-12-11"}/*CURSO-FIM*/</script>
+<style>
+:root{
+  --navy:#1F3864; --navy-2:#2E5597; --ink:#1d2433; --muted:#5b6578; --line:#d6deeb;
+  --bg:#f5f7fb; --card:#ffffff; --stripe:#eef3fa; --accent:#c8862a; --ok:#2f7d4f;
+  --l1:#c0392b; --l2:#d9822b; --l3:#c9a227; --l4:#5a9e4b; --l5:#2f7d4f;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--navy-2)}
+.progress{position:fixed;top:0;left:0;height:4px;background:var(--accent);width:0;z-index:50;transition:width .1s}
+
+/* Cabeçalho */
+header.hero{background:linear-gradient(135deg,var(--navy) 0%,#203f73 60%,var(--navy-2) 100%);color:#fff;padding:48px 16px 40px}
+.hero .wrap{max-width:1180px;margin:0 auto}
+.hero .tag{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+.hero h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:14px 0 8px}
+.hero p{margin:0;max-width:760px;color:#dfe7f5;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:10px 14px;min-width:140px}
+.fact b{display:block;font-size:20px}
+.fact span{font-size:13px;color:#cdd8ec}
+
+/* Layout */
+.layout{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px}
+nav.toc{position:sticky;top:20px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+nav.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+nav.toc li{counter-increment:t}
+nav.toc a{display:block;text-decoration:none;color:var(--ink);padding:6px 8px;border-radius:6px;font-size:14.5px;border-left:3px solid transparent}
+nav.toc a::before{content:counter(t)". ";color:var(--muted)}
+nav.toc a:hover{background:var(--stripe)}
+nav.toc a.active{background:var(--stripe);border-left-color:var(--navy);color:var(--navy);font-weight:600}
+nav.toc .print{margin-top:12px;width:100%}
+
+main section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;margin-bottom:22px;scroll-margin-top:16px}
+main h2{color:var(--navy);font-size:24px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy)}
+main h3{color:var(--navy-2);font-size:18px;margin:22px 0 8px}
+.lead{font-size:17px}
+.note{background:#fff8ec;border-left:4px solid var(--accent);padding:12px 14px;border-radius:6px;margin:14px 0}
+.info{background:var(--stripe);border-left:4px solid var(--navy-2);padding:12px 14px;border-radius:6px;margin:14px 0}
+
+/* Tabelas */
+.tbl{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-weight:600}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--stripe)}
+.tblwrap{overflow-x:auto}
+
+/* Cartões */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:#fff}
+.card .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:14px;margin-bottom:6px}
+.card p{margin:0}
+
+/* Botões */
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:8px;padding:8px 14px}
+button.ghost{background:#fff;color:var(--navy)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Checklist */
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px}
+.check li:nth-child(even){background:var(--stripe)}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--navy);flex:none}
+.check label{cursor:pointer}
+.check input:checked + label{color:var(--muted);text-decoration:line-through}
+.meter{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 2px}
+.meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+
+/* Estrutura micro-sessão */
+.phases{display:flex;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin:10px 0}
+.phase{padding:12px;color:#fff;min-width:0}
+.phase b{display:block}
+.phase small{opacity:.9}
+.p1{background:#2E5597;flex:2}.p2{background:#1F3864;flex:10}.p3{background:#c8862a;flex:3}
+
+/* Roteiro */
+.daybar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--stripe);color:var(--navy);border:1px solid var(--line)}
+.chip.e1{background:#e5edf9}.chip.e2{background:#fdf0dc}.chip.e3{background:#e3f1e8}
+.sess{border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden}
+.sess>header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;background:var(--navy);color:#fff;padding:10px 14px}
+.sess>header b{font-size:16px}
+.sess>header span{font-size:14px;color:#d6e0f2}
+.lunch{text-align:center;color:var(--muted);font-style:italic;padding:8px;border:1px dashed var(--line);border-radius:var(--r)}
+details.blk{border-top:1px solid var(--line)}
+details.blk:first-of-type{border-top:0}
+details.blk summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;padding:11px 14px}
+details.blk summary::-webkit-details-marker{display:none}
+details.blk summary:hover{background:var(--stripe)}
+details.blk .t{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy)}
+details.blk .arrow{transition:transform .2s;color:var(--muted)}
+details.blk[open] .arrow{transform:rotate(90deg)}
+details.blk .body{padding:0 14px 14px 144px;color:#2b3345}
+details.blk .body ul{margin:6px 0 0;padding-left:20px}
+details.blk.now{background:#fff8ec;box-shadow:inset 4px 0 0 var(--accent)}
+details.blk.now .t::after{content:" · agora";color:var(--accent);font-weight:600}
+
+/* Cronómetro */
+.timer{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.clock{font-size:54px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy);min-width:180px;text-align:center}
+.clock.warn{color:var(--accent)}.clock.over{color:var(--l1)}
+.timer .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.phase-hint{font-weight:600;color:var(--navy-2)}
+
+/* Critérios */
+.crit{border:1px solid var(--line);border-radius:var(--r);margin:8px 0;overflow:hidden}
+.crit summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;font-weight:600}
+.crit summary::-webkit-details-marker{display:none}
+.crit summary:hover{background:var(--stripe)}
+.crit .score{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--stripe);color:var(--muted);white-space:nowrap}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 14px 14px}
+.lv{border:2px solid var(--line);border-radius:8px;padding:8px;font-size:13.5px;line-height:1.4;background:#fff;cursor:pointer;text-align:left;color:var(--ink)}
+.lv b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.lv[data-l="1"] b{color:var(--l1)}.lv[data-l="2"] b{color:var(--l2)}.lv[data-l="3"] b{color:#9a7b0f}.lv[data-l="4"] b{color:var(--l4)}.lv[data-l="5"] b{color:var(--l5)}
+.lv:hover{border-color:var(--navy-2)}
+.lv.sel{border-color:var(--navy);background:#e8eef9;box-shadow:0 0 0 2px rgba(31,56,100,.15)}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.big{font-size:34px;font-weight:700;color:var(--navy)}
+
+/* Formulários */
+.form label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px;color:var(--navy)}
+.form input,.form textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.form textarea{min-height:64px;resize:vertical}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.calc input{text-align:center;font-size:18px}
+.formula{font-family:Consolas,"Courier New",monospace;background:#0f1b33;color:#e6edf8;padding:12px 14px;border-radius:8px;overflow-x:auto}
+
+.biblio li{margin-bottom:8px}
+footer.foot{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+
+/* MF9 */
+.mf2row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 14px 10px;font-size:14px;color:var(--muted);font-weight:600}
+.b2{background:#fff;color:var(--navy);border:1px solid var(--line);padding:3px 11px;border-radius:6px;font-size:14px}
+.b2.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qcol{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.qcol h3{margin:0 0 2px}
+.qcol.ok{background:#eff8f2;border-color:#b6d8c2}.qcol.ok h3{color:var(--ok)}
+.qcol.up{background:var(--stripe)}
+.qcol.todo{background:#fff6e8;border-color:#ecd2a6}.qcol.todo h3{color:var(--accent)}
+.qcol .hint{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.qcol ul{margin:0 0 8px;padding-left:18px;font-size:14.5px}
+.qcol li.empty{list-style:none;margin-left:-18px;color:var(--muted)}
+.qcol textarea{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:56px;resize:vertical;background:#fff}
+.lvtag{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.acoes{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0}
+.acoes label{display:flex;gap:6px;align-items:center;font-weight:400;color:var(--ink);margin:0}
+.acoes input{width:18px;height:18px;accent-color:var(--navy)}
+.result{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:static}
+  details.blk summary{grid-template-columns:96px 1fr auto}
+  details.blk .body{padding-left:14px}
+  .levels{grid-template-columns:1fr}
+  .timer{grid-template-columns:1fr}
+  .calc{grid-template-columns:1fr}
+  main section{padding:18px 16px}
+}
+@media print{
+  .progress,nav.toc,.noprint,.timer{display:none!important}
+  .layout{display:block;padding:0}
+  body{background:#fff}
+  main section{border:0;padding:0 0 12px;break-inside:auto}
+  header.hero{background:#fff;color:var(--navy);padding:0 0 12px}
+  .hero p,.fact span{color:var(--muted)} .fact{border-color:var(--line)}
+  details{display:block} details>*{display:block}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Guia do dia · para usar na formação</span>
+    <h1>Módulo 9 · Simulação Pedagógica Final</h1>
+    <p>Este guia acompanha-o nos dois dias do módulo: o roteiro, as notas de observação, a autoanálise comparativa com o Módulo 2, o seu quadro de competências, a síntese do percurso e a proposta para a sua Ficha de Percurso para Autoformação.</p>
+    <p style="margin:10px 0 0;font-size:14px;color:#cdd8ec">Ação <span data-c="acao">FPIF 05</span> · <span data-c="local">Sintra</span> · Formador: <span data-c="formador">Joaquim Paulino</span></p>
+    <div class="facts">
+      <div class="fact"><b>10 horas</b><span>2 dias</span></div>
+      <div class="fact"><b><span data-c="d1" data-f=",curto">12 dez</span> · <span data-c="h" data-g="1" data-b="09:00" data-x="s">09h</span>–<span data-c="h" data-g="1" data-b="13:00" data-x="s">13h</span></b><span>Apresentações gravadas</span></div>
+      <div class="fact"><b><span data-c="d2" data-f=",curto">19 dez</span> · <span data-c="h" data-g="2" data-b="09:00" data-x="s">09h</span>–<span data-c="h" data-g="2t" data-b="16:00" data-x="s">16h</span></b><span>Autoscopias e feedback</span></div>
+      <div class="fact"><b>15–20 min</b><span>A sua simulação</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice">
+    <h2>Índice</h2>
+    <ol>
+      <li><a href="#regras">Regras</a></li>
+      <li><a href="#roteiro">Roteiro dos dois dias</a></li>
+      <li><a href="#notas">Notas de observação</a></li>
+      <li><a href="#analise">A análise comparativa</a></li>
+      <li><a href="#criterios">A minha autoanálise</a></li>
+      <li><a href="#quadro">O meu quadro de competências</a></li>
+      <li><a href="#sintese">Síntese do percurso</a></li>
+      <li><a href="#percurso">Proposta de percurso</a></li>
+      <li><a href="#fim">No fim do curso</a></li>
+    </ol>
+    <button class="ghost print noprint" onclick="window.print()">Imprimir / guardar PDF</button>
+  </nav>
+
+  <main>
+    <section id="regras">
+      <h2>Regras</h2>
+      <p class="lead">As regras são as do Módulo 2. O grupo já se conhece, por isso a análise pode ser mais direta, sem perder o respeito.</p>
+      <div class="grid">
+        <div class="card"><p><strong>🎥 Gravação</strong><br>Só para a análise pedagógica dentro do grupo. É pedido de novo o seu consentimento.</p></div>
+        <div class="card"><p><strong>🤝 Confiança</strong><br>O que se vê e se diz na sala fica na sala.</p></div>
+        <div class="card"><p><strong>⏱ Tempo</strong><br>Cada sessão tem 15–20 minutos. Ao sinal do formador, conclua.</p></div>
+        <div class="card"><p><strong>📵 Atenção</strong><br>Quem assiste é formando e observador ao mesmo tempo.</p></div>
+      </div>
+    </section>
+
+    <section id="roteiro">
+      <h2>Roteiro dos dois dias</h2>
+      <div class="daybar">
+        <span class="chip e2">1.ª etapa · Simulações gravadas (4 h)</span>
+        <span class="chip e1">2.ª etapa · Autoscopias e feedback (4 h)</span>
+        <span class="chip e3">3.ª etapa · Percursos de autoformação (2 h)</span>
+      </div>
+      <p style="margin-top:0">Clique em cada bloco para ver o que acontece. Nos dias <span data-c="d1" data-f=",num">12</span> e <span data-c="d2" data-f=",num">19</span>, o bloco em curso fica assinalado com “agora”.</p>
+
+      <div class="sess">
+        <header><b><span data-c="d1" data-f="W,dm">Sábado, 12 de dezembro</span> · Sessões 1 e 2 · Submódulo 9.1</b><span><span data-c="h" data-g="1" data-b="09:00" data-x="l">09h00</span> – <span data-c="h" data-g="1" data-b="13:00" data-x="l">13h00</span></span></header>
+        <details class="blk" data-dk="d1" data-g="1" data-bs="09:00" data-be="09:15" data-date="2026-12-12" data-s="09:00" data-e="09:15"><summary><span class="t"><span data-c="h" data-g="1" data-b="09:00" data-x="l">09h00</span>–<span data-c="h" data-g="1" data-b="09:15" data-x="l">09h15</span></span><span>Abertura e regras</span><span class="arrow">›</span></summary>
+          <div class="body"><ul><li>Apresentação do módulo e das competências a adquirir.</li><li>Consentimento para a gravação.</li></ul></div></details>
+        <details class="blk" data-dk="d1" data-g="1" data-bs="09:15" data-be="09:30" data-date="2026-12-12" data-s="09:15" data-e="09:30"><summary><span class="t"><span data-c="h" data-g="1" data-b="09:15" data-x="l">09h15</span>–<span data-c="h" data-g="1" data-b="09:30" data-x="l">09h30</span></span><span>Preparação final e ordem <span class="chip e2">1.ª etapa</span></span><span class="arrow">›</span></summary>
+          <div class="body"><ul><li>Cada formando diz, em 1 minuto, o tema, os destinatários, os pré-requisitos e os pontos do Projeto de Melhoria que quer mostrar.</li><li>Ordem das apresentações: aleatória, alfabética ou decidida pelo grupo.</li></ul></div></details>
+        <details class="blk" data-dk="d1" data-g="1" data-bs="09:30" data-be="13:00" data-date="2026-12-12" data-s="09:30" data-e="13:00"><summary><span class="t"><span data-c="h" data-g="1" data-b="09:30" data-x="l">09h30</span>–<span data-c="h" data-g="1" data-b="13:00" data-x="l">13h00</span></span><span>Simulações gravadas <span class="chip e2">1.ª etapa</span></span><span class="arrow">›</span></summary>
+          <div class="body"><ul><li>Cada simulação dura 15–20 minutos e é gravada em vídeo.</li><li>Entre simulações, alguns minutos para completar as notas e trocar de equipamento.</li><li>No fim da sua, registe a primeira impressão, antes de ver o vídeo.</li></ul></div></details>
+      </div>
+      <div class="sess">
+        <header><b><span data-c="d2" data-f="W,dm">Sábado, 19 de dezembro</span> · Sessões 3 e 4 · Submódulo 9.2</b><span><span data-c="h" data-g="2" data-b="09:00" data-x="l">09h00</span> – <span data-c="h" data-g="2" data-b="13:00" data-x="l">13h00</span></span></header>
+        <details class="blk" data-dk="d2" data-g="2" data-bs="09:00" data-be="09:20" data-date="2026-12-19" data-s="09:00" data-e="09:20"><summary><span class="t"><span data-c="h" data-g="2" data-b="09:00" data-x="l">09h00</span>–<span data-c="h" data-g="2" data-b="09:20" data-x="l">09h20</span></span><span>Como se faz a análise comparativa <span class="chip e1">2.ª etapa</span></span><span class="arrow">›</span></summary>
+          <div class="body"><ul><li>Regras do feedback e ordem da análise.</li></ul></div></details>
+        <details class="blk" data-dk="d2" data-g="2" data-bs="09:20" data-be="13:00" data-date="2026-12-19" data-s="09:20" data-e="13:00"><summary><span class="t"><span data-c="h" data-g="2" data-b="09:20" data-x="l">09h20</span>–<span data-c="h" data-g="2" data-b="13:00" data-x="l">13h00</span></span><span>Autoscopias e feedback <span class="chip e1">2.ª etapa</span></span><span class="arrow">›</span></summary>
+          <div class="body"><ul><li>Para cada formando: um excerto do MF2 e o momento equivalente do MF9.</li><li>Autoanálise, opinião dos colegas e apreciação do formador.</li><li>Pontuação de consenso nos 16 critérios (ficha CP3A).</li></ul></div></details>
+      </div>
+      <div class="lunch"><span data-c="h" data-g="2" data-b="13:00" data-x="l">13h00</span> – <span data-c="h" data-g="2t" data-b="14:00" data-x="l">14h00</span> · Almoço</div>
+      <div class="sess">
+        <header><b><span data-c="d2" data-f="W,dm">Sábado, 19 de dezembro</span> · Sessão 5 · Submódulo 9.2</b><span><span data-c="h" data-g="2t" data-b="14:00" data-x="l">14h00</span> – <span data-c="h" data-g="2t" data-b="16:00" data-x="l">16h00</span></span></header>
+        <details class="blk" data-dk="d2" data-g="2t" data-bs="14:00" data-be="14:30" data-date="2026-12-19" data-s="14:00" data-e="14:30"><summary><span class="t"><span data-c="h" data-g="2t" data-b="14:00" data-x="l">14h00</span>–<span data-c="h" data-g="2t" data-b="14:30" data-x="l">14h30</span></span><span>Quadros de competências <span class="chip e3">3.ª etapa</span></span><span class="arrow">›</span></summary>
+          <div class="body"><ul><li>Complete o seu <a href="#quadro">quadro de competências</a>: o que já demonstrava, o que adquiriu e o que ainda falta.</li></ul></div></details>
+        <details class="blk" data-dk="d2" data-g="2t" data-bs="14:30" data-be="15:00" data-date="2026-12-19" data-s="14:30" data-e="15:00"><summary><span class="t"><span data-c="h" data-g="2t" data-b="14:30" data-x="l">14h30</span>–<span data-c="h" data-g="2t" data-b="15:00" data-x="l">15h00</span></span><span>Síntese do percurso formativo <span class="chip e3">3.ª etapa</span></span><span class="arrow">›</span></summary>
+          <div class="body"><ul><li>Reflexão individual na secção <a href="#sintese">Síntese do percurso</a> e debate em grupo.</li></ul></div></details>
+        <details class="blk" data-dk="d2" data-g="2t" data-bs="15:00" data-be="15:45" data-date="2026-12-19" data-s="15:00" data-e="15:45"><summary><span class="t"><span data-c="h" data-g="2t" data-b="15:00" data-x="l">15h00</span>–<span data-c="h" data-g="2t" data-b="15:45" data-x="l">15h45</span></span><span>Percursos para autoformação <span class="chip e3">3.ª etapa</span></span><span class="arrow">›</span></summary>
+          <div class="body"><ul><li>Traga a sua <a href="#percurso">proposta de percurso</a>.</li><li>Em conversa individual, o formador elabora consigo a Ficha de Percurso para Autoformação.</li></ul></div></details>
+        <details class="blk" data-dk="d2" data-g="2t" data-bs="15:45" data-be="16:00" data-date="2026-12-19" data-s="15:45" data-e="16:00"><summary><span class="t"><span data-c="h" data-g="2t" data-b="15:45" data-x="l">15h45</span>–<span data-c="h" data-g="2t" data-b="16:00" data-x="l">16h00</span></span><span>Encerramento do módulo e do curso</span><span class="arrow">›</span></summary>
+          <div class="body"><ul><li>Balanço final e avaliação da ação.</li></ul></div></details>
+      </div>
+      <p style="font-size:14px;color:var(--muted)">Os horários das simulações e das autoscopias são indicativos e ajustam-se ao número de formandos do grupo.</p>
+    </section>
+
+    <section id="notas" class="noprint">
+      <h2>As minhas notas de observação</h2>
+      <p>Registe factos concretos de cada colega. Se se lembrar da simulação dele no Módulo 2, anote também o que mudou. As notas ficam guardadas neste navegador.</p>
+      <div id="obsList"></div>
+      <p><button id="addObs">+ Adicionar colega</button></p>
+    </section>
+
+    <section id="analise">
+      <h2>A análise comparativa</h2>
+      <h3>Regras do feedback</h3>
+      <div class="grid">
+        <div class="card"><p><strong>🎯 Comportamento, não pessoa</strong><br>“Falou de frente para o grupo” e não “Está mais confiante”.</p></div>
+        <div class="card"><p><strong>🔎 Concreto e comparado</strong><br>O momento, o que aconteceu e como era no MF2.</p></div>
+        <div class="card"><p><strong>✅ Primeiro o progresso</strong><br>Comece pelo que melhorou.</p></div>
+        <div class="card"><p><strong>💡 Termine com um caminho</strong><br>Uma sugestão para continuar depois do curso.</p></div>
+      </div>
+      <h3>Para cada formando</h3>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th style="width:26%">Passo</th><th>O que acontece</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 · Ver</strong></td><td>Excerto do MF2 e momento equivalente do MF9.</td></tr>
+          <tr><td><strong>2 · Autoanálise</strong></td><td>O próprio fala primeiro: o que mudou face ao Projeto de Melhoria?</td></tr>
+          <tr><td><strong>3 · Colegas e formador</strong></td><td>Factos anotados e apreciação nos 16 critérios.</td></tr>
+          <tr><td><strong>4 · Consenso</strong></td><td>Pontuação final de cada critério (ficha CP3A).</td></tr>
+        </tbody>
+      </table></div>
+      <div class="info"><strong>Perguntas para a sua autoanálise:</strong> O que tinha no Projeto de Melhoria? · O que se vê agora? · O que já está adquirido? · O que ainda falta?</div>
+    </section>
+
+    <section id="criterios">
+      <h2>A minha autoanálise comparativa</h2>
+      <p>Para cada critério: escreva o <strong>nível que teve no Módulo 2</strong> (está na sua ficha ou na autoanálise desse dia) e <strong>clique no nível que melhor descreve a sessão de hoje</strong>. A página mostra a sua evolução e preenche o quadro de competências.</p>
+      <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <button class="ghost" id="openAll">Abrir todos</button>
+        <button class="ghost" id="closeAll">Fechar todos</button>
+        <button class="ghost" id="resetCrit">Limpar autoanálise</button>
+      </div>
+      <div id="critList"></div>
+      <div class="result">
+        <div class="card"><div style="color:var(--muted);font-size:14px">Média no Módulo 2</div><div class="big" id="rAvgI">—</div></div>
+        <div class="card"><div style="color:var(--muted);font-size:14px">Média hoje (1–5)</div><div class="big" id="rAvg">—</div></div>
+        <div class="card"><div style="color:var(--muted);font-size:14px">Evolução</div><div class="big" id="rDelta">—</div></div>
+        <div class="card"><div style="color:var(--muted);font-size:14px">Critérios avaliados</div><div class="big" id="rCount">0/16</div></div>
+      </div>
+      <p class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px">
+        <button id="pdfCrit">Criar PDF da autoanálise</button>
+        <span style="font-size:14px;color:var(--muted)">O PDF usa o nome e a ação indicados na proposta, mais abaixo.</span>
+      </p>
+    </section>
+
+    <section id="quadro">
+      <h2>O meu quadro de competências</h2>
+      <p>Preenchido a partir da sua autoanálise. Pode acrescentar notas em cada coluna.</p>
+      <div class="q3">
+        <div class="qcol ok"><h3>✓ Já demonstrava</h3><p class="hint">Nível 3 ou mais no MF2, mantido ou melhorado.</p><ul id="qJa"></ul><textarea id="qJaN" placeholder="Notas…"></textarea></div>
+        <div class="qcol up"><h3>↗ Adquiri</h3><p class="hint">Subiu de nível e está agora em 3 ou mais.</p><ul id="qAdq"></ul><textarea id="qAdqN" placeholder="Notas…"></textarea></div>
+        <div class="qcol todo"><h3>… Ainda em falta</h3><p class="hint">Nível 2 ou menos hoje, ou desceu.</p><ul id="qFalta"></ul><textarea id="qFaltaN" placeholder="Notas…"></textarea></div>
+      </div>
+    </section>
+
+    <section id="sintese">
+      <h2>Síntese do percurso formativo</h2>
+      <p>Para a reflexão da tarde de <span data-c="d2" data-f=",dm">19 de dezembro</span>. Responda em poucas linhas.</p>
+      <div class="form">
+        <label for="s1">O que mudou na minha prática (2 ou 3 comportamentos concretos)</label><textarea id="s1"></textarea>
+        <label for="s2">O que mais contribuiu: módulos, atividades, colegas</label><textarea id="s2"></textarea>
+        <label for="s3">O que me custou mais e porquê</label><textarea id="s3"></textarea>
+        <label for="s4">Uma frase sobre o formador que quero ser</label><textarea id="s4"></textarea>
+      </div>
+    </section>
+
+    <section id="percurso">
+      <h2>A minha proposta de percurso para autoformação</h2>
+      <div class="info"><strong>Quem faz o quê:</strong> a Ficha de Percurso para Autoformação é <strong>construída pelo formador em conjunto consigo</strong>, a partir da análise e do debate. O seu papel é chegar à conversa com uma <strong>proposta</strong> pensada.</div>
+      <div class="form">
+        <div class="grid">
+          <div><label for="pNome">Nome</label><input id="pNome"></div>
+          <div><label for="pAcao">N.º da ação de formação</label><input id="pAcao"></div>
+          <div><label for="pData">Data</label><input id="pData" type="date"></div>
+          <div><label for="pForm">Formador</label><input id="pForm"></div>
+        </div>
+        <label for="pFalta">Capacidades e competências em falta</label>
+        <textarea id="pFalta" placeholder="Use a coluna “Ainda em falta” do seu quadro."></textarea>
+        <p class="noprint" style="margin:4px 0 0"><button class="ghost" id="fromQuadro" type="button">Copiar do quadro de competências</button></p>
+        <label for="pEstr">Estratégias de melhoria contínua</label>
+        <textarea id="pEstr" placeholder="Ex.: gravar-me uma vez por trimestre; observação entre pares; ler sobre…"></textarea>
+        <label>Ações de formação contínua que me interessam</label>
+        <div class="acoes">
+          <label><input type="checkbox" data-a="Formador de Formadores"> Formador de Formadores</label>
+          <label><input type="checkbox" data-a="Formador a distância"> Formador a distância</label>
+          <label><input type="checkbox" data-a="Formador-Consultor"> Formador-Consultor</label>
+          <label><input type="checkbox" data-a="Gestor/Coordenador de Formação"> Gestor/Coordenador de Formação</label>
+          <label><input type="checkbox" data-a="Mediador de Formação EFA"> Mediador de Formação EFA</label>
+        </div>
+        <label for="pOutra">Outras ações ou leituras</label><input id="pOutra">
+      </div>
+      <p class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button id="pdfProj">Criar PDF da proposta</button>
+        <button class="ghost" id="clearProj">Limpar proposta</button>
+      </p>
+      <p class="noprint" style="font-size:14px;color:var(--muted)">Fica guardado neste navegador. O PDF inclui a proposta, o quadro de competências e a síntese do percurso.</p>
+    </section>
+
+    <section id="fim">
+      <h2>No fim do curso</h2>
+      <ul class="check">
+        <li><span>✔</span><span>Deu e viu gravada uma sessão com tudo o que aprendeu.</span></li>
+        <li><span>✔</span><span>Comparou-a com o ponto de partida, com critérios comuns.</span></li>
+        <li><span>✔</span><span>Sabe o que está adquirido e o que ainda falta.</span></li>
+        <li><span>✔</span><span>Leva um percurso para continuar a aprender.</span></li>
+      </ul>
+      <div class="info"><strong>Um bom formador continua a ser formando.</strong> Volte a gravar-se daqui a uns meses e compare outra vez.</div>
+    </section>
+  </main>
+</div>
+<footer class="foot">Módulo 9 · Simulação Pedagógica Final · Guia do dia para os formandos</footer>
+
+<script>
+(function(){
+  const store = {
+    get(k, d){ try{ const v = localStorage.getItem('mf9d_'+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+    set(k, v){ try{ localStorage.setItem('mf9d_'+k, JSON.stringify(v)); }catch(e){} }
+  };
+  const esc = t => (t||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // Barra de progresso e índice
+  const prog = document.getElementById('progress');
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll(){
+    const h = document.documentElement;
+    prog.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+    let idx = 0; secs.forEach((s,i) => { if (s && s.getBoundingClientRect().top < 120) idx = i; });
+    links.forEach((a,i) => a.classList.toggle('active', i === idx));
+  }
+  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Bloco em curso (só no dia indicado em data-date)
+  function toMin(s){ const [h,m] = s.split(':').map(Number); return h*60+m; }
+  function markNow(){
+    const d = new Date(), now = d.getHours()*60 + d.getMinutes();
+    const today = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    document.querySelectorAll('details.blk').forEach(el => el.classList.toggle('now', el.dataset.date === today && now >= toMin(el.dataset.s) && now < toMin(el.dataset.e)));
+  }
+  markNow(); setInterval(markNow, 60000);
+
+  // Critérios CP3A
+  const C = [
+    ['Domínio do assunto',['Não domina a matéria','Domina a matéria de forma satisfatória','Domina bem a matéria','Domina a matéria de forma relevante, demonstrando segurança quando questionado','Domina a matéria de forma excelente, desenvolvendo-a de forma pessoal e criativa']],
+    ['Comunicação dos objetivos',['Não comunica os objetivos','Comunica os objetivos em termos de comportamento esperado','Comunica os objetivos, utilizando verbo operatório','Comunica os objetivos em termos de atividades observáveis, condições de realização e critério de êxito','Comunica os objetivos em termos de atividades observáveis, condições de realização e critérios de êxito, apoiados em situações motivantes']],
+    ['Verificação dos pré-requisitos',['Não foram verificados','Foram objeto de uma revisão sumária','Foram objeto de uma revisão dos pontos fundamentais','Foram objeto de uma verificação individual','Foram objeto de uma verificação individual, com base em instrumentos de diagnóstico']],
+    ['Adequação dos métodos e técnicas pedagógicas (MTP)',['Inadequados face aos objetivos definidos e ao público-alvo','Utilização adequada dos MTP aos objetivos definidos e ao público-alvo','Utilização adequada dos MTP aos objetivos definidos, ao público-alvo e à situação de aprendizagem','Utilização pertinente e flexível de MTP adaptados aos objetivos, ao público-alvo e à situação de aprendizagem','Utilização pertinente e flexível de MTP, adaptando-os ao ritmo e ao estilo de aprendizagem, promovendo a diferenciação pedagógica']],
+    ['Motivação',['Não suscita motivação dos participantes','Suscita motivação para o tema da sessão','Suscita motivação, conseguindo adesão espontânea dos participantes','Promove motivação de forma sistemática e diversificada','Promove motivação de forma sistemática, diversificada e individual']],
+    ['Atividades dos participantes',['Ausência de atividade por parte dos participantes','Promoção ocasional de atividades','Promoção de atividade de forma sistemática','Promoção de atividades facilitadoras da aprendizagem e da relação pedagógica','Promoção de atividades criativas, inclusivas e facilitadoras da aprendizagem e da relação pedagógica']],
+    ['Facilitação da estruturação do conteúdo',['Não faz sínteses','Faz uma síntese no final da sessão','Evidencia as questões essenciais e as acessórias e faz uma síntese no final','Realiza sínteses parciais, favorecendo a compreensão e a retenção, e uma síntese final','Explicita a estruturação do conteúdo, permitindo a generalização dos saberes, com sínteses parciais e final']],
+    ['Recursos didáticos',['Não utilização ou utilização inadequada e incorreta dos suportes','Adequadamente selecionados ao tema e à população, mas apenas como ilustração da sessão','Utilizados de forma estruturante, realçando os pontos-chave da sessão','Utilizados sistematicamente, de forma adaptada a cada ponto-chave da sessão','Conceção criativa dos recursos didáticos, promovendo a diferenciação pedagógica']],
+    ['Comportamento físico na interação com o grupo',['Comportamento físico que dificulta a compreensão','Expressão com voz inteligível, reagindo de forma adequada, sem gestos desordenados','Expressividade adequada, com preocupações ao nível do comportamento físico na interação com os formandos','Controlo constante do volume e clareza da voz, dos movimentos e das intervenções','Relacionamento positivo com o grupo, nivelando a comunicação e adotando um comportamento físico adequado ao espaço']],
+    ['Moderação das discussões de grupo',['Não promove nem modera discussões de grupo','Promove e modera as discussões de grupo','Modera discussões de grupo promovendo a interação pedagógica','Modera discussões promovendo a interação pedagógica, colocando perguntas que estimulem a discussão','Modera discussões promovendo a interação, com perguntas que estimulem a discussão e a criatividade dos participantes']],
+    ['Autoconfiança',['Demonstra falta de segurança e sinais de instabilidade','Demonstra segurança e calma','Demonstra segurança e controlo emocional','Demonstra autoconfiança na relação pedagógica','Demonstra autoconfiança na relação pedagógica e espírito empreendedor']],
+    ['Verificação dos resultados de aprendizagem',['Não foram verificados no final da sessão','Foram verificados no final da sessão','Foram verificados individualmente no final da sessão','Foram verificados individualmente, de imediato, para cada objetivo da sessão','Foram verificados individualmente, com recurso à autoavaliação de forma sistemática']],
+    ['Comunicação dos resultados de aprendizagem',['Não foram comunicados','Foram comunicados coletivamente ao grupo no final da sessão','Foram comunicados individualmente no final da sessão','Foram comunicados individualmente no final da sessão, disponibilizando as respostas corretas','Foram comunicados individualmente, incluindo estratégias de recuperação ou de enriquecimento das aprendizagens']],
+    ['Gestão do tempo',['Não revela preocupação com a gestão do tempo','Revela preocupação com o tempo','Ajusta o tempo ao desenvolvimento equilibrado da sessão','Gere adequadamente o tempo em função da estratégia pedagógica definida','Controla de forma flexível e equilibrada o tempo, em função da estratégia e dos ritmos do público-alvo']],
+    ['Criatividade pedagógica',['Não demonstra criatividade','Demonstra alguma criatividade nos instrumentos preparados','Demonstra criatividade no planeamento da sessão e nos instrumentos preparados','Demonstra criatividade no planeamento, nos instrumentos preparados e nas atividades desenvolvidas','Demonstra criatividade e espírito empreendedor no planeamento, nos instrumentos e nas atividades desenvolvidas']],
+    ['Planeamento de atividades com plataformas colaborativas e de aprendizagem (PCEA)',['Não planeia a utilização de PCEA','Planeia a utilização de PCEA como depósito de documentação','Planeia a utilização de PCEA como depósito de documentação e promove trabalhos de pesquisa online','Planeia a utilização de PCEA para troca de documentação e comunicação online','Planeia a utilização de PCEA para sessões de trabalho e de comunicação online']]
+  ];
+  const LN = ['Insuficiente','Satisfatório','Bom','Relevante','Excelente'];
+  const scores = store.get('crit', {});   // hoje (MF9)
+  const before = store.get('mf2', {});    // Módulo 2
+  const list = document.getElementById('critList');
+  C.forEach(([name, d], i) => {
+    const det = document.createElement('details'); det.className = 'crit';
+    det.innerHTML = '<summary><span>' + (i+1) + '. ' + name + '</span><span class="score" id="sc' + i + '">por avaliar</span></summary>' +
+      '<div class="mf2row">Nível no Módulo 2: ' + [1,2,3,4,5].map(n => '<button type="button" class="b2" data-i="'+i+'" data-n="'+n+'">'+n+'</button>').join('') + '</div>' +
+      '<div class="levels">' + d.map((t,j) => '<button type="button" class="lv" data-i="'+i+'" data-l="'+(j+1)+'"><b>'+(j+1)+' · '+LN[j]+'</b>'+t+'</button>').join('') + '</div>';
+    list.appendChild(det);
+  });
+  list.addEventListener('click', e => {
+    const b2 = e.target.closest('.b2');
+    if (b2){ const i = b2.dataset.i, n = +b2.dataset.n; if (before[i] === n) delete before[i]; else before[i] = n; store.set('mf2', before); paint(); return; }
+    const b = e.target.closest('.lv'); if (!b) return;
+    const i = b.dataset.i, l = +b.dataset.l;
+    if (scores[i] === l) delete scores[i]; else scores[i] = l;
+    store.set('crit', scores); paint();
+  });
+  const avg = o => { const k = Object.keys(o); return k.length ? k.reduce((a,x)=>a+o[x],0)/k.length : null; };
+  const f2 = v => v === null ? '—' : v.toFixed(2).replace('.',',');
+  function groups(){
+    const ja = [], adq = [], falta = [];
+    C.forEach((c,i) => {
+      const a = before[i], b = scores[i]; if (!b) return;
+      if (b <= 2 || (a && b < a)) falta.push(i);
+      else if (a && b > a) adq.push(i);
+      else if (a && a >= 3) ja.push(i);
+      else if (!a) ja.push(i);
+    });
+    return { ja, adq, falta };
+  }
+  function paint(){
+    document.querySelectorAll('.lv').forEach(b => b.classList.toggle('sel', scores[b.dataset.i] === +b.dataset.l));
+    document.querySelectorAll('.b2').forEach(b => b.classList.toggle('sel', before[b.dataset.i] === +b.dataset.n));
+    C.forEach((c,i) => {
+      const s = document.getElementById('sc'+i), a = before[i], b = scores[i];
+      let t = b ? 'Hoje ' + b + ' · ' + LN[b-1] : 'por avaliar';
+      if (a && b){ const d = b - a; t = 'MF2 ' + a + ' → hoje ' + b + ' (' + (d > 0 ? '+' : '') + d + ')'; s.style.background = d > 0 ? '#e3f1e8' : (d < 0 ? '#fbe3df' : ''); s.style.color = d > 0 ? 'var(--ok)' : (d < 0 ? 'var(--l1)' : ''); }
+      else { s.style.background = ''; s.style.color = ''; }
+      s.textContent = t;
+    });
+    const ai = avg(before), af = avg(scores);
+    document.getElementById('rCount').textContent = Object.keys(scores).length + '/16';
+    document.getElementById('rAvg').textContent = f2(af);
+    document.getElementById('rAvgI').textContent = f2(ai);
+    document.getElementById('rDelta').textContent = (ai !== null && af !== null) ? ((af-ai >= 0 ? '+' : '') + (af-ai).toFixed(2).replace('.',',')) : '—';
+    const g = groups();
+    const li = arr => arr.length ? arr.map(i => '<li>' + C[i][0] + ' <span class="lvtag">' + (before[i] ? before[i] + '→' : '') + scores[i] + '</span></li>').join('') : '<li class="empty">—</li>';
+    document.getElementById('qJa').innerHTML = li(g.ja);
+    document.getElementById('qAdq').innerHTML = li(g.adq);
+    document.getElementById('qFalta').innerHTML = li(g.falta);
+  }
+  document.getElementById('openAll').onclick = () => document.querySelectorAll('details.crit').forEach(d => d.open = true);
+  document.getElementById('closeAll').onclick = () => document.querySelectorAll('details.crit').forEach(d => d.open = false);
+  document.getElementById('resetCrit').onclick = () => { [scores, before].forEach(o => Object.keys(o).forEach(k => delete o[k])); store.set('crit', scores); store.set('mf2', before); paint(); };
+  paint();
+
+  // Campos de texto guardados
+  const txt = store.get('txt', {});
+  const tf = [...document.querySelectorAll('#quadro textarea, #sintese textarea, #percurso input:not([type=checkbox]), #percurso textarea')];
+  tf.forEach(f => { if (txt[f.id]) f.value = txt[f.id]; f.addEventListener('input', () => { txt[f.id] = f.value; store.set('txt', txt); }); });
+  const checks = [...document.querySelectorAll('#percurso .acoes input')];
+  checks.forEach(c => { c.checked = (txt.acoes || []).includes(c.dataset.a); c.addEventListener('change', () => { txt.acoes = checks.filter(x => x.checked).map(x => x.dataset.a); store.set('txt', txt); }); });
+  document.getElementById('fromQuadro').onclick = () => {
+    const g = groups(), el = document.getElementById('pFalta');
+    const t = g.falta.map(i => '• ' + C[i][0] + ' (hoje nível ' + scores[i] + ')').join('\n');
+    el.value = (el.value ? el.value + '\n' : '') + (t || '');
+    if (document.getElementById('qFaltaN').value) el.value += (el.value ? '\n' : '') + document.getElementById('qFaltaN').value;
+    txt.pFalta = el.value; store.set('txt', txt);
+  };
+  document.getElementById('clearProj').onclick = () => {
+    document.querySelectorAll('#percurso input:not([type=checkbox]), #percurso textarea').forEach(f => { f.value = ''; delete txt[f.id]; });
+    checks.forEach(c => c.checked = false); txt.acoes = []; store.set('txt', txt);
+  };
+
+  // Notas de observação
+  const obs = store.get('obs', []);
+  const obsList = document.getElementById('obsList');
+  function renderObs(){
+    obsList.innerHTML = obs.map((o,k) => '<div class="card form" style="margin-bottom:12px"><div style="display:flex;gap:8px;align-items:end"><div style="flex:1"><label>Colega</label><input data-k="'+k+'" data-f="n" value="'+esc(o.n)+'" placeholder="Nome do colega"></div><button class="ghost" data-del="'+k+'" aria-label="Remover">✕</button></div>'
+      + '<div class="grid" style="margin-top:4px"><div><label>Abertura</label><textarea data-k="'+k+'" data-f="a" placeholder="Objetivos, pré-requisitos, motivação…">'+esc(o.a)+'</textarea></div>'
+      + '<div><label>Desenvolvimento</label><textarea data-k="'+k+'" data-f="d" placeholder="Métodos, atividades, recursos, voz e postura…">'+esc(o.d)+'</textarea></div>'
+      + '<div><label>Conclusão</label><textarea data-k="'+k+'" data-f="c" placeholder="Síntese, verificação, tempo…">'+esc(o.c)+'</textarea></div>'
+      + '<div><label>Comparado com o MF2</label><textarea data-k="'+k+'" data-f="m" placeholder="O que mudou desde a simulação inicial…">'+esc(o.m)+'</textarea></div></div></div>').join('')
+      || '<p style="color:var(--muted)">Ainda não há notas. Adicione o primeiro colega quando começarem as simulações.</p>';
+  }
+  obsList.addEventListener('input', e => { const t = e.target; if (t.dataset.k === undefined) return; obs[+t.dataset.k][t.dataset.f] = t.value; store.set('obs', obs); });
+  obsList.addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; obs.splice(+b.dataset.del, 1); store.set('obs', obs); renderObs(); });
+  document.getElementById('addObs').onclick = () => { obs.push({n:'',a:'',d:'',c:'',m:''}); store.set('obs', obs); renderObs(); const ins = obsList.querySelectorAll('input'); ins[ins.length-1].focus(); };
+  renderObs();
+
+  // PDF
+  const NAVY = [31,56,100], STRIPE = [238,243,250];
+  const val = id => { const e = document.getElementById(id); return e && e.value ? e.value.trim() : ''; };
+  const fmtDate = v => { if (!v) return ''; const [y,m,d] = v.split('-'); return d + '/' + m + '/' + y; };
+  const slug = t => (t || 'formando').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  function noPdf(){
+    const m = document.createElement('div'); m.className = 'note noprint';
+    m.textContent = 'Não foi possível carregar o gerador de PDF (sem ligação à Internet?). Vai abrir a janela de impressão: escolha "Guardar como PDF".';
+    document.querySelector('main').prepend(m); m.scrollIntoView(); setTimeout(() => window.print(), 600);
+  }
+  function newDoc(title){
+    if (!window.jspdf || !window.jspdf.jsPDF){ noPdf(); return null; }
+    const doc = new window.jspdf.jsPDF({ unit:'mm', format:'a4' });
+    doc.setFillColor(...NAVY); doc.rect(0,0,210,24,'F');
+    doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(15); doc.text(title, 14, 11);
+    doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.text('Formação Pedagógica Inicial de Formadores · Módulo 9 · Simulação Pedagógica Final', 14, 18);
+    doc.autoTable({ startY:30, theme:'plain', styles:{ fontSize:10.5, cellPadding:1.5, textColor:[29,36,51] },
+      body:[['Nome', val('pNome') || '______________________________', 'Ação n.º', val('pAcao') || '__________'],
+            ['Formador', val('pForm') || '______________________________', 'Data', fmtDate(val('pData')) || new Date().toLocaleDateString('pt-PT')]],
+      columnStyles:{ 0:{ fontStyle:'bold', textColor:NAVY, cellWidth:24 }, 2:{ fontStyle:'bold', textColor:NAVY, cellWidth:20 } } });
+    return doc;
+  }
+  function footer(doc){
+    const n = doc.getNumberOfPages();
+    for (let i = 1; i <= n; i++){ doc.setPage(i); doc.setFontSize(8.5); doc.setTextColor(120,128,140); doc.text('MF9 · Simulação Pedagógica Final', 14, 289); doc.text('Página ' + i + ' de ' + n, 196, 289, { align:'right' }); }
+  }
+  function heading(doc, t, y){ if (y > 262){ doc.addPage(); y = 20; } doc.setFont('helvetica','bold'); doc.setFontSize(11.5); doc.setTextColor(...NAVY); doc.text(t, 14, y); doc.setFont('helvetica','normal'); doc.setTextColor(29,36,51); return y + 3; }
+  document.getElementById('pdfCrit').onclick = () => {
+    const doc = newDoc('Autoanálise comparativa · MF2 e MF9'); if (!doc) return;
+    const body = C.map(([name, d], i) => { const a = before[i], b = scores[i]; return [String(i+1), name, a || '—', b ? b + ' · ' + LN[b-1] : '—', (a && b) ? ((b-a > 0 ? '+' : '') + (b-a)) : '—', b ? d[b-1] : 'Por avaliar']; });
+    doc.autoTable({ startY: doc.lastAutoTable.finalY + 4, head:[['#','Critério','MF2','Hoje','Evol.','Descritor do nível de hoje']], body,
+      headStyles:{ fillColor:NAVY, textColor:255, fontStyle:'bold' }, alternateRowStyles:{ fillColor:STRIPE },
+      styles:{ fontSize:8.5, cellPadding:1.8, valign:'top' },
+      columnStyles:{ 0:{ cellWidth:7, halign:'center' }, 1:{ cellWidth:44, fontStyle:'bold' }, 2:{ cellWidth:11, halign:'center' }, 3:{ cellWidth:24 }, 4:{ cellWidth:12, halign:'center' } } });
+    let y = doc.lastAutoTable.finalY + 8; if (y > 270){ doc.addPage(); y = 20; }
+    doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(...NAVY);
+    doc.text('Média MF2: ' + f2(avg(before)) + '     Média hoje: ' + f2(avg(scores)) + '     Evolução: ' + document.getElementById('rDelta').textContent, 14, y);
+    y += 8; doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(120,128,140);
+    doc.text(doc.splitTextToSize('Autoanálise do formando. A pontuação final de cada critério resulta do consenso entre autoavaliação, heteroavaliação e apreciação do formador (ficha CP3A).', 182), 14, y);
+    footer(doc); doc.save('MF9_Autoanalise_' + slug(val('pNome')) + '.pdf');
+  };
+  document.getElementById('pdfProj').onclick = () => {
+    const doc = newDoc('Proposta de Percurso para Autoformação'); if (!doc) return;
+    const g = groups(), nm = arr => arr.map(i => C[i][0]).join('\n') || '—';
+    let y = heading(doc, 'Quadro de competências', doc.lastAutoTable.finalY + 8);
+    doc.autoTable({ startY:y, head:[['Já demonstrava','Adquiri','Ainda em falta']],
+      body:[[nm(g.ja), nm(g.adq), nm(g.falta)], [val('qJaN') || ' ', val('qAdqN') || ' ', val('qFaltaN') || ' ']],
+      headStyles:{ fillColor:NAVY, textColor:255, fontStyle:'bold' }, styles:{ fontSize:9, cellPadding:2.2, valign:'top' } });
+    y = heading(doc, 'Proposta de percurso', doc.lastAutoTable.finalY + 8);
+    const acoes = checks.filter(c => c.checked).map(c => c.dataset.a); if (val('pOutra')) acoes.push(val('pOutra'));
+    doc.autoTable({ startY:y, theme:'grid', body:[['Capacidades e competências em falta', val('pFalta') || ' '], ['Estratégias de melhoria contínua', val('pEstr') || ' '], ['Ações de formação contínua propostas', acoes.length ? acoes.map(a => '• ' + a).join('\n') : ' ']],
+      styles:{ fontSize:9.5, cellPadding:2.5, valign:'top', lineColor:[214,222,235] }, columnStyles:{ 0:{ cellWidth:58, fontStyle:'bold', textColor:NAVY, fillColor:STRIPE } }, bodyStyles:{ minCellHeight:16 } });
+    y = heading(doc, 'Síntese do percurso formativo', doc.lastAutoTable.finalY + 8);
+    doc.autoTable({ startY:y, theme:'grid', body:[['O que mudou na minha prática', val('s1') || ' '], ['O que mais contribuiu', val('s2') || ' '], ['O que me custou mais', val('s3') || ' '], ['O formador que quero ser', val('s4') || ' ']],
+      styles:{ fontSize:9.5, cellPadding:2.5, valign:'top', lineColor:[214,222,235] }, columnStyles:{ 0:{ cellWidth:58, fontStyle:'bold', textColor:NAVY, fillColor:STRIPE } }, bodyStyles:{ minCellHeight:12 } });
+    y = doc.lastAutoTable.finalY + 16; if (y > 278){ doc.addPage(); y = 30; }
+    doc.setFontSize(9.5); doc.setTextColor(90,100,120);
+    doc.text('Formando: ______________________________', 14, y); doc.text('Formador: ______________________________', 110, y);
+    footer(doc); doc.save('MF9_Proposta_Percurso_' + slug(val('pNome')) + '.pdf');
+  };
+})();
+</script>
+
+<script>
+/* Preenche a ação, o formador e a data a partir da configuração do curso */
+(function(){try{var t=document.getElementById('curso').textContent.replace(/\/\*CURSO-(INICIO|FIM)\*\//g,'');var c=JSON.parse(t);
+[['fAcao','acao'],['fForm','formador'],['fData','d2'],['pAcao','acao'],['pForm','formador'],['pData','d2']].forEach(function(p){var e=document.getElementById(p[0]);if(e&&!e.value&&c[p[1]]){e.value=c[p[1]];e.dispatchEvent(new Event('input',{bubbles:true}));}});}catch(e){}})();
+</script>
+</body>
+</html>
